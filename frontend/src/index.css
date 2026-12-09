@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/fraunces';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f6fa; --surface: #ffffff; --raised: #f0eef6; --line: #e2dfeb;
+  --text: #1c1830; --muted: #625d78; --primary: #46357f; --on-primary: #ffffff;
+  --accent: #9a6b00; --ok: #17754a; --warn: #8f5b00; --bad: #b42338; --chart: #6a52b3;
+  color-scheme: light;
+}
+.dark {
+  --bg: #121019; --surface: #1a1725; --raised: #242033; --line: #322d45;
+  --text: #edeaf7; --muted: #a8a2c0; --primary: #b3a1f0; --on-primary: #1a1433;
+  --accent: #e8b84b; --ok: #5fd19b; --warn: #e8b84b; --bad: #ff8a99; --chart: #9d89e0;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-line: var(--line);
+  --color-text: var(--text); --color-muted: var(--muted); --color-primary: var(--primary); --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent); --color-ok: var(--ok); --color-warn: var(--warn); --color-bad: var(--bad);
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+}
+
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+h1, h2 { font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0 } 60% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
+@keyframes sweep { 0%, 100% { top: 6% } 50% { top: 92% } }
+.animate-pop { animation: pop 0.35s ease-out both; }
+.animate-sweep { animation: sweep 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-pop, .animate-sweep { animation: none; } }
+
+.print-area { display: none; }
+@media print {
+  body { background: #fff; }
+  body.printing > :not(.print-area) { display: none !important; }
+  body.printing > .print-area { display: block; }
+  .print-area img { width: 90mm; margin: 0 auto; display: block; }
+}
